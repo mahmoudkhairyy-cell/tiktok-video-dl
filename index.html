@@ -2,103 +2,193 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light">
-<meta name="theme-color" content="#ffffff">
-<title>فيديو تيك توك من غير علامة مائية</title>
-<meta name="description" content="الصق لينك فيديو تيك توك ونزّله من غير العلامة المائية ومن غير اسم الحساب.">
+<meta name="theme-color" content="#f5f7fb">
+<title>محمود خيري · تنزيل فيديو تيك توك من غير علامة مائية</title>
+<meta name="description" content="الصق لينك فيديو تيك توك ونزّله من غير العلامة المائية ومن غير اسم الحساب. أداة مجانية من صنع محمود خيري.">
+<meta name="author" content="محمود خيري">
+<meta property="og:type" content="website">
+<meta property="og:title" content="محمود خيري · تنزيل فيديو تيك توك من غير علامة مائية">
+<meta property="og:description" content="الصق لينك الفيديو ونزّله من غير علامة مائية. صنع بواسطة محمود خيري.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230d1017'/%3E%3Ctext x='32' y='45' font-size='36' font-family='system-ui,sans-serif' font-weight='700' fill='%23ffffff' text-anchor='middle'%3E%D9%85%3C/text%3E%3C/svg%3E">
 <style>
   :root{
-    --bg:#f6f7f9; --card:#fff; --ink:#111; --muted:#6b7280;
-    --line:#e5e7eb; --ok:#0a7c4a; --err:#b42318; --accent:#111;
+    --bg:#f5f7fb; --card:#fff;
+    --ink:#0d1017; --ink2:#39404e; --muted:#6c7484;
+    --line:#e7eaf0; --line2:#d7dce6;
+    --ok:#0a7c4a; --err:#b42318;
+    --cyan:#25f4ee; --pink:#fe2c55;
+    --radius:24px;
   }
   *{box-sizing:border-box}
   html,body{margin:0;padding:0}
   body{
-    background:var(--bg); color:var(--ink);
+    min-height:100vh;
+    background:
+      radial-gradient(85% 46% at 12% -6%, rgba(37,244,238,.20), transparent 62%),
+      radial-gradient(80% 44% at 92% -4%, rgba(254,44,85,.16), transparent 60%),
+      linear-gradient(180deg,#fbfcfe 0%, var(--bg) 46%, #f2f4fa 100%);
+    color:var(--ink);
     font-family:system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif;
     font-size:16px; line-height:1.55;
-    padding:16px 14px 40px; display:flex; justify-content:center;
+    padding:26px 14px 44px;
+    display:flex; justify-content:center;
+    -webkit-font-smoothing:antialiased;
   }
+  .wrap{width:100%; max-width:520px; display:flex; flex-direction:column; gap:16px}
+
+  /* ---------- hero: the name ---------- */
+  .hero{text-align:center; padding:6px 0 2px}
+  .mark-ring{
+    width:72px; height:72px; margin:0 auto 14px; padding:3px; border-radius:50%;
+    background:conic-gradient(from 210deg, var(--cyan), #7b61ff, var(--pink), var(--cyan));
+    box-shadow:0 14px 28px -16px rgba(254,44,85,.65);
+  }
+  .mark{
+    width:100%; height:100%; border-radius:50%; background:#fff;
+    display:grid; place-items:center;
+    font-size:27px; font-weight:800; color:var(--ink); line-height:1;
+    padding-bottom:3px;
+  }
+  .name{
+    margin:0; font-weight:800; line-height:1.05; color:var(--ink);
+    font-size:clamp(38px, 12.5vw, 58px);
+    text-wrap:balance;
+  }
+  .rule{
+    width:58px; height:4px; margin:14px auto 10px; border-radius:99px;
+    background:linear-gradient(90deg, var(--cyan), var(--pink));
+  }
+  .tag{margin:0; color:var(--muted); font-size:14px}
+
+  /* ---------- card ---------- */
   .card{
-    width:100%; max-width:520px; background:var(--card);
-    border:1px solid var(--line); border-radius:18px;
-    padding:18px 16px 16px; box-shadow:0 1px 2px rgba(16,24,40,.04);
+    background:var(--card); border:1px solid var(--line); border-radius:var(--radius);
+    padding:18px 16px 16px;
+    box-shadow:0 1px 2px rgba(16,24,40,.04), 0 18px 40px -26px rgba(16,24,40,.45);
   }
-  h1{font-size:20px; line-height:1.35; margin:0 0 6px}
+  h2{margin:0 0 10px; font-size:19px; font-weight:700; line-height:1.35}
+  .chips{display:flex; flex-wrap:wrap; gap:6px; margin:0 0 12px}
+  .chip{
+    font-size:12px; font-weight:600; color:var(--ink2);
+    padding:5px 10px; border-radius:999px;
+    background:#f3f6fb; border:1px solid var(--line);
+  }
   .sub{margin:0 0 16px; color:var(--muted); font-size:14px}
   label{display:block; font-size:13px; color:var(--muted); margin:0 0 6px}
   textarea{
-    width:100%; min-height:70px; resize:vertical;
+    width:100%; min-height:72px; resize:vertical;
     font-family:inherit; font-size:16px; line-height:1.5;
-    padding:12px; border:1px solid #d6d9de; border-radius:12px;
-    background:#fbfbfc; color:var(--ink);
+    padding:12px; border:1.5px solid var(--line2); border-radius:16px;
+    background:#fbfcfe; color:var(--ink);
+    transition:border-color .15s ease, box-shadow .15s ease, background .15s ease;
   }
-  textarea:focus{outline:2px solid #111; outline-offset:1px; background:#fff}
+  textarea:focus{
+    outline:none; background:#fff; border-color:var(--ink);
+    box-shadow:0 0 0 4px rgba(37,244,238,.32);
+  }
   .row{display:flex; gap:10px; margin-top:10px}
   button, .btn{
-    font-family:inherit; font-size:16px; font-weight:600;
-    border-radius:12px; padding:13px 16px; border:1px solid transparent;
+    font-family:inherit; font-size:16px; font-weight:700;
+    border-radius:14px; padding:14px 16px; border:1px solid transparent;
     cursor:pointer; text-align:center; text-decoration:none; display:block;
     -webkit-tap-highlight-color:transparent;
+    transition:transform .12s ease, opacity .12s ease;
   }
-  .primary{background:var(--accent); color:#fff; flex:1}
-  .primary:active{opacity:.85}
-  .ghost{background:#fff; color:#111; border-color:#d6d9de; flex:0 0 auto}
-  button[disabled]{opacity:.55; cursor:default}
+  button:active, .btn:active{transform:translateY(1px)}
+  .primary{
+    background:linear-gradient(180deg,#1d2432,#0b0e14); color:#fff; flex:1;
+    box-shadow:0 10px 20px -12px rgba(13,16,23,.9);
+  }
+  .ghost{background:#fff; color:var(--ink); border-color:var(--line2); flex:0 0 auto; font-weight:600}
+  button[disabled]{opacity:.6; cursor:default; transform:none}
   #msg{min-height:22px; margin:12px 0 0; font-size:14px}
   #msg.err{color:var(--err)}
   #msg.ok{color:var(--ok)}
   .spin{display:inline-block; width:14px; height:14px; margin-inline-end:8px;
-    border:2px solid #c9ccd2; border-top-color:#111; border-radius:50%;
+    border:2px solid rgba(255,255,255,.45); border-top-color:#fff; border-radius:50%;
     vertical-align:-2px; animation:sp .8s linear infinite}
   @keyframes sp{to{transform:rotate(360deg)}}
   #result{margin-top:16px; padding-top:16px; border-top:1px solid var(--line)}
-  video{width:100%; max-height:62vh; border-radius:14px; background:#000; display:block}
+  video{width:100%; max-height:62vh; border-radius:16px; background:#000; display:block}
   .meta{display:flex; gap:8px; align-items:baseline; margin:10px 0 12px; font-size:13px; color:var(--muted)}
-  .meta b{color:#111; font-weight:600; font-size:14px}
+  .meta b{color:var(--ink); font-weight:700; font-size:14px}
   .actions{display:grid; gap:10px}
-  .secondary{background:#fff; color:#111; border-color:#d6d9de}
-  .link{background:none; border:0; color:#111; text-decoration:underline;
+  .secondary{background:#fff; color:var(--ink); border-color:var(--line2)}
+  .link{background:none; border:0; color:var(--ink); text-decoration:underline;
     font-size:14px; padding:6px 0; font-weight:500; text-align:right; width:auto}
   details{margin-top:12px; font-size:13px; color:var(--muted)}
-  details a{color:#111}
+  details a{color:var(--ink)}
   summary{cursor:pointer}
-  footer{margin-top:18px; font-size:12px; color:var(--muted); text-align:center}
+
+  /* ---------- credit ---------- */
+  .foot{text-align:center; padding:0 6px}
+  .credit{margin:0 0 6px; font-size:15px; font-weight:600; color:var(--ink2)}
+  .credit b{color:var(--ink); font-weight:800}
+  .privacy{margin:0; font-size:12px; color:var(--muted); line-height:1.6}
+
+  @keyframes rise{from{opacity:0; transform:translateY(10px)} to{opacity:1; transform:none}}
+  .hero{animation:rise .5s ease both}
+  .card{animation:rise .55s .06s ease both}
+  .foot{animation:rise .55s .12s ease both}
+  @media (prefers-reduced-motion:reduce){
+    .hero,.card,.foot{animation:none}
+    button,.btn,textarea{transition:none}
+  }
 </style>
 </head>
 <body>
-<main class="card">
-  <h1>فيديو تيك توك من غير علامة مائية</h1>
-  <p class="sub">الصق لينك الفيديو، أو الكلام كله اللي بيطلع من زرار المشاركة في تيك توك. هتلاقي الفيديو جاهز تتنزّله أو تبعته لحد.</p>
+<div class="wrap">
 
-  <label for="inp">لينك الفيديو</label>
-  <textarea id="inp" dir="auto" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false"
-    placeholder="https://www.tiktok.com/@user/video/123...&#10;أو vm.tiktok.com/XXXX"></textarea>
+  <header class="hero">
+    <div class="mark-ring" aria-hidden="true"><div class="mark">م</div></div>
+    <h1 class="name">محمود خيري</h1>
+    <div class="rule" aria-hidden="true"></div>
+    <p class="tag">أدوات مجانية للموبايل، بدون تسجيل</p>
+  </header>
 
-  <div class="row">
-    <button id="go" class="primary" type="button">هات الفيديو</button>
-    <button id="paste" class="ghost" type="button">الصق</button>
-  </div>
-
-  <p id="msg" role="status" aria-live="polite"></p>
-
-  <section id="result" hidden aria-label="الفيديو">
-    <video id="vid" controls playsinline preload="metadata"></video>
-    <div class="meta"><b id="author" dir="ltr"></b><span id="dur" dir="ltr"></span></div>
-    <div class="actions">
-      <a id="dl" class="btn primary" href="#" download>تحميل الفيديو</a>
-      <button id="share" class="btn secondary" type="button">مشاركة</button>
-      <a id="hd" class="link" href="#" target="_blank" rel="noopener" hidden>نسخة HD (أعلى دقة)</a>
+  <main class="card">
+    <h2>فيديو تيك توك من غير علامة مائية</h2>
+    <div class="chips">
+      <span class="chip">بدون علامة مائية</span>
+      <span class="chip">جودة HD</span>
+      <span class="chip">مجاني</span>
     </div>
-    <details>
-      <summary>لو التحميل مش شغال</summary>
-      <p>افتح الفيديو من <a id="direct" href="#" target="_blank" rel="noopener">اللينك المباشر ده</a> واضغط عليه مطوّل وحفظه، أو استخدم زرار «مشاركة» وحفظه من هناك.</p>
-    </details>
-  </section>
+    <p class="sub">الصق لينك الفيديو، أو الكلام كله اللي بيطلع من زرار المشاركة في تيك توك. هتلاقي الفيديو جاهز تتنزّله أو تبعته لحد.</p>
 
-  <footer>مفيش تسجيل ولا حاجة بتتخزن. الفيديو بيتجاب من تيك توك على طول.</footer>
-</main>
+    <label for="inp">لينك الفيديو</label>
+    <textarea id="inp" dir="auto" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false"
+      placeholder="https://www.tiktok.com/@user/video/123...&#10;أو vm.tiktok.com/XXXX"></textarea>
+
+    <div class="row">
+      <button id="go" class="primary" type="button">هات الفيديو</button>
+      <button id="paste" class="ghost" type="button">الصق</button>
+    </div>
+
+    <p id="msg" role="status" aria-live="polite"></p>
+
+    <section id="result" hidden aria-label="الفيديو">
+      <video id="vid" controls playsinline preload="metadata"></video>
+      <div class="meta"><b id="author" dir="ltr"></b><span id="dur" dir="ltr"></span></div>
+      <div class="actions">
+        <a id="dl" class="btn primary" href="#" download>تحميل الفيديو</a>
+        <button id="share" class="btn secondary" type="button">مشاركة</button>
+        <a id="hd" class="link" href="#" target="_blank" rel="noopener" hidden>نسخة HD (أعلى دقة)</a>
+      </div>
+      <details>
+        <summary>لو التحميل مش شغال</summary>
+        <p>افتح الفيديو من <a id="direct" href="#" target="_blank" rel="noopener">اللينك المباشر ده</a> واضغط عليه مطوّل وحفظه، أو استخدم زرار «مشاركة» وحفظه من هناك.</p>
+      </details>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <p class="credit">صنع بواسطة <b>محمود خيري</b></p>
+    <p class="privacy">مفيش تسجيل ولا حاجة بتتخزن. الفيديو بيتجاب من تيك توك على طول.</p>
+  </footer>
+
+</div>
 
 <script>
 (function(){
