@@ -1,0 +1,320 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#ffffff">
+<title>فيديو تيك توك من غير علامة مائية</title>
+<meta name="description" content="الصق لينك فيديو تيك توك ونزّله من غير العلامة المائية ومن غير اسم الحساب.">
+<style>
+  :root{
+    --bg:#f6f7f9; --card:#fff; --ink:#111; --muted:#6b7280;
+    --line:#e5e7eb; --ok:#0a7c4a; --err:#b42318; --accent:#111;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    background:var(--bg); color:var(--ink);
+    font-family:system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif;
+    font-size:16px; line-height:1.55;
+    padding:16px 14px 40px; display:flex; justify-content:center;
+  }
+  .card{
+    width:100%; max-width:520px; background:var(--card);
+    border:1px solid var(--line); border-radius:18px;
+    padding:18px 16px 16px; box-shadow:0 1px 2px rgba(16,24,40,.04);
+  }
+  h1{font-size:20px; line-height:1.35; margin:0 0 6px}
+  .sub{margin:0 0 16px; color:var(--muted); font-size:14px}
+  label{display:block; font-size:13px; color:var(--muted); margin:0 0 6px}
+  textarea{
+    width:100%; min-height:70px; resize:vertical;
+    font-family:inherit; font-size:16px; line-height:1.5;
+    padding:12px; border:1px solid #d6d9de; border-radius:12px;
+    background:#fbfbfc; color:var(--ink);
+  }
+  textarea:focus{outline:2px solid #111; outline-offset:1px; background:#fff}
+  .row{display:flex; gap:10px; margin-top:10px}
+  button, .btn{
+    font-family:inherit; font-size:16px; font-weight:600;
+    border-radius:12px; padding:13px 16px; border:1px solid transparent;
+    cursor:pointer; text-align:center; text-decoration:none; display:block;
+    -webkit-tap-highlight-color:transparent;
+  }
+  .primary{background:var(--accent); color:#fff; flex:1}
+  .primary:active{opacity:.85}
+  .ghost{background:#fff; color:#111; border-color:#d6d9de; flex:0 0 auto}
+  button[disabled]{opacity:.55; cursor:default}
+  #msg{min-height:22px; margin:12px 0 0; font-size:14px}
+  #msg.err{color:var(--err)}
+  #msg.ok{color:var(--ok)}
+  .spin{display:inline-block; width:14px; height:14px; margin-inline-end:8px;
+    border:2px solid #c9ccd2; border-top-color:#111; border-radius:50%;
+    vertical-align:-2px; animation:sp .8s linear infinite}
+  @keyframes sp{to{transform:rotate(360deg)}}
+  #result{margin-top:16px; padding-top:16px; border-top:1px solid var(--line)}
+  video{width:100%; max-height:62vh; border-radius:14px; background:#000; display:block}
+  .meta{display:flex; gap:8px; align-items:baseline; margin:10px 0 12px; font-size:13px; color:var(--muted)}
+  .meta b{color:#111; font-weight:600; font-size:14px}
+  .actions{display:grid; gap:10px}
+  .secondary{background:#fff; color:#111; border-color:#d6d9de}
+  .link{background:none; border:0; color:#111; text-decoration:underline;
+    font-size:14px; padding:6px 0; font-weight:500; text-align:right; width:auto}
+  details{margin-top:12px; font-size:13px; color:var(--muted)}
+  details a{color:#111}
+  summary{cursor:pointer}
+  footer{margin-top:18px; font-size:12px; color:var(--muted); text-align:center}
+</style>
+</head>
+<body>
+<main class="card">
+  <h1>فيديو تيك توك من غير علامة مائية</h1>
+  <p class="sub">الصق لينك الفيديو، أو الكلام كله اللي بيطلع من زرار المشاركة في تيك توك. هتلاقي الفيديو جاهز تتنزّله أو تبعته لحد.</p>
+
+  <label for="inp">لينك الفيديو</label>
+  <textarea id="inp" dir="auto" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false"
+    placeholder="https://www.tiktok.com/@user/video/123...&#10;أو vm.tiktok.com/XXXX"></textarea>
+
+  <div class="row">
+    <button id="go" class="primary" type="button">هات الفيديو</button>
+    <button id="paste" class="ghost" type="button">الصق</button>
+  </div>
+
+  <p id="msg" role="status" aria-live="polite"></p>
+
+  <section id="result" hidden aria-label="الفيديو">
+    <video id="vid" controls playsinline preload="metadata"></video>
+    <div class="meta"><b id="author"></b><span id="dur"></span></div>
+    <div class="actions">
+      <a id="dl" class="btn primary" href="#" download>تحميل الفيديو</a>
+      <button id="share" class="btn secondary" type="button">مشاركة</button>
+      <a id="hd" class="link" href="#" target="_blank" rel="noopener" hidden>نسخة HD (أعلى دقة)</a>
+    </div>
+    <details>
+      <summary>لو التحميل مش شغال</summary>
+      <p>افتح الفيديو من <a id="direct" href="#" target="_blank" rel="noopener">اللينك المباشر ده</a> واضغط عليه مطوّل وحفظه، أو استخدم زرار «مشاركة» وحفظه من هناك.</p>
+    </details>
+  </section>
+
+  <footer>مفيش تسجيل ولا حاجة بتتخزن. الفيديو بيتجاب من تيك توك على طول.</footer>
+</main>
+
+<script>
+(function(){
+  "use strict";
+  var $ = function(s){ return document.querySelector(s); };
+  var inp = $('#inp'), go = $('#go'), pasteBtn = $('#paste'), msgEl = $('#msg');
+  var result = $('#result'), vid = $('#vid'), dl = $('#dl'), shareBtn = $('#share');
+  var hd = $('#hd'), direct = $('#direct'), authorEl = $('#author'), durEl = $('#dur');
+
+  var state = { link:null, play:null, hdplay:null, blob:null, fileName:'tiktok.mp4', title:'' };
+  var busy = false;
+
+  function msg(text, kind){
+    msgEl.textContent = text || '';
+    msgEl.className = kind || '';
+  }
+  function busyOn(on){
+    busy = on;
+    go.disabled = on;
+    go.innerHTML = on ? '<span class="spin"></span>بنجيب الفيديو…' : 'هات الفيديو';
+  }
+
+  // Pull the first TikTok link out of whatever the share sheet produced.
+  function extractLink(text){
+    if(!text) return null;
+    var t = String(text).trim();
+    var urls = t.match(/https?:\/\/[^\s<>"'،؛]+/gi) || [];
+    var cleaned = urls.map(function(u){ return u.replace(/[)\].,!؟?"'»]+$/,''); });
+    for(var i=0;i<cleaned.length;i++){
+      if(/(^https?:\/\/([a-z0-9-]+\.)*(tiktok\.com|douyin\.com)\/)/i.test(cleaned[i])) return cleaned[i];
+    }
+    var bare = t.match(/(?:^|\s)((?:vm\.|vt\.|m\.|www\.)?tiktok\.com\/[^\s<>"'،؛]+)/i);
+    if(bare) return 'https://' + bare[1].replace(/[)\].,!؟?"'»]+$/,'');
+    return null;
+  }
+
+  function getJSON(url, ms){
+    var ctrl = new AbortController();
+    var timer = setTimeout(function(){ ctrl.abort(); }, ms);
+    return fetch(url, {signal: ctrl.signal, headers:{'Accept':'application/json'}})
+      .then(function(r){
+        if(!r.ok) throw new Error('HTTP ' + r.status);
+        return r.json();
+      })
+      .finally(function(){ clearTimeout(timer); });
+  }
+
+  function resolve(link){
+    var enc = encodeURIComponent(link);
+    var primary = 'https://www.tikwm.com/api/?url=' + enc + '&hd=1';
+    var attempts = [
+      primary,
+      'https://tikwm.com/api/?url=' + enc + '&hd=1',
+      'https://api.allorigins.win/raw?url=' + encodeURIComponent(primary)
+    ];
+    var i = 0, lastErr = null;
+    function next(){
+      if(i >= attempts.length) return Promise.reject(lastErr || new Error('fail'));
+      var url = attempts[i++];
+      return getJSON(url, 12000).then(function(j){
+        if(j && j.code === 0 && j.data && j.data.play) return j.data;
+        // A real answer from the API (private video, bad link) — no point retrying.
+        if(j && j.code !== 0 && j.msg) throw {fatal:true, message:j.msg};
+        throw new Error('bad payload');
+      }).catch(function(e){
+        if(e && e.fatal) throw e;
+        lastErr = e;
+        return next();
+      });
+    }
+    return next();
+  }
+
+  function fmtDur(s){
+    if(!s) return '';
+    var m = Math.floor(s/60), r = Math.round(s%60);
+    return m + ':' + (r<10?'0':'') + r;
+  }
+
+  function show(data){
+    state.play = data.play;
+    state.hdplay = data.hdplay || null;
+    state.blob = null;
+    var id = data.id || 'video';
+    state.fileName = 'tiktok-' + id + '.mp4';
+    state.title = data.title || '';
+
+    vid.src = data.play;
+    vid.poster = data.cover || '';
+    direct.href = data.play;
+    dl.href = data.play;
+    dl.setAttribute('download', state.fileName);
+
+    var who = (data.author && data.author.unique_id) ? '@' + data.author.unique_id : '';
+    authorEl.textContent = who;
+    durEl.textContent = fmtDur(data.duration);
+
+    if(state.hdplay){
+      hd.href = state.hdplay;
+      hd.hidden = false;
+    } else {
+      hd.hidden = true;
+    }
+
+    result.hidden = false;
+    msg('الفيديو جاهز. نزّله أو ابعته.', 'ok');
+  }
+
+  function fail(e){
+    var text;
+    if(e && e.fatal){
+      text = 'تيك توك رفض الفيديو ده. اتأكد إنه فيديو عام ومش محذوف، وإن اللينك صح.';
+    } else {
+      text = 'مقدرتش أجيب الفيديو دلوقتي. جرّب تاني كمان شوية، أو افتح اللينك على الكمبيوتر.';
+    }
+    result.hidden = true;
+    msg(text, 'err');
+  }
+
+  function run(){
+    if(busy) return;
+    var link = extractLink(inp.value);
+    if(!link){
+      result.hidden = true;
+      msg('مفيش لينك تيك توك في الكلام ده. الصق لينك الفيديو.', 'err');
+      inp.focus();
+      return;
+    }
+    state.link = link;
+    busyOn(true);
+    msg('بنجيب الفيديو…');
+    resolve(link).then(function(data){
+      show(data);
+    }).catch(function(e){
+      fail(e);
+    }).finally(function(){
+      busyOn(false);
+    });
+  }
+
+  function getBlob(){
+    if(state.blob) return Promise.resolve(state.blob);
+    return fetch(state.play).then(function(r){
+      if(!r.ok) throw new Error('HTTP ' + r.status);
+      return r.blob();
+    }).then(function(b){
+      state.blob = b;
+      return b;
+    });
+  }
+
+  dl.addEventListener('click', function(ev){
+    // Blob download keeps the filename and works cross-origin; plain link is the fallback.
+    ev.preventDefault();
+    msg('بنجهّز الملف…');
+    getBlob().then(function(b){
+      var u = URL.createObjectURL(b);
+      var a = document.createElement('a');
+      a.href = u; a.download = state.fileName;
+      document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(function(){ URL.revokeObjectURL(u); }, 60000);
+      msg('بدأ التحميل. لو مفيش حاجة نزلت، استخدم زرار «مشاركة».', 'ok');
+    }).catch(function(){
+      window.open(state.play, '_blank', 'noopener');
+      msg('فتحت الفيديو في تاب جديد. اضغط عليه مطوّل واحفظه.', 'ok');
+    });
+  });
+
+  shareBtn.addEventListener('click', function(){
+    var file = null;
+    msg('بنجهّز الملف للمشاركة…');
+    getBlob().then(function(b){
+      try{
+        file = new File([b], state.fileName, {type:'video/mp4'});
+      }catch(e){ file = null; }
+      if(file && navigator.canShare && navigator.canShare({files:[file]})){
+        return navigator.share({files:[file], title: state.title || 'فيديو تيك توك'})
+          .then(function(){ msg(''); })
+          .catch(function(err){ if(!err || err.name !== 'AbortError') throw err; });
+      }
+      if(navigator.share){
+        return navigator.share({title: state.title || 'فيديو تيك توك', url: state.play})
+          .then(function(){ msg(''); })
+          .catch(function(err){ if(!err || err.name !== 'AbortError') throw err; });
+      }
+      throw new Error('no share');
+    }).catch(function(){
+      if(navigator.clipboard && navigator.clipboard.writeText){
+        return navigator.clipboard.writeText(state.play).then(function(){
+          msg('المتصفح مش بيدعم المشاركة هنا، فنسخت لينك الفيديو. ابعته زي ما تحب.', 'ok');
+        });
+      }
+      msg('مقدرتش أشارك. استخدم اللينك المباشر اللي تحت.', 'err');
+    });
+  });
+
+  go.addEventListener('click', run);
+  inp.addEventListener('keydown', function(e){
+    if(e.key === 'Enter' && (e.metaKey || e.ctrlKey)){ e.preventDefault(); run(); }
+  });
+
+  pasteBtn.addEventListener('click', function(){
+    if(!(navigator.clipboard && navigator.clipboard.readText)){
+      inp.focus();
+      msg('الصق اللينك بإيدك في الخانة.');
+      return;
+    }
+    navigator.clipboard.readText().then(function(t){
+      if(t){ inp.value = t; run(); }
+      else { inp.focus(); msg('مفيش حاجة في الكليبورد.'); }
+    }).catch(function(){
+      inp.focus();
+      msg('المتصفح مش سامح باللزق التلقائي. الصق بإيدك.');
+    });
+  });
+})();
+</script>
+</body>
+</html>
