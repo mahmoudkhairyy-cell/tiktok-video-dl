@@ -85,7 +85,7 @@
 
   <section id="result" hidden aria-label="الفيديو">
     <video id="vid" controls playsinline preload="metadata"></video>
-    <div class="meta"><b id="author"></b><span id="dur"></span></div>
+    <div class="meta"><b id="author" dir="ltr"></b><span id="dur" dir="ltr"></span></div>
     <div class="actions">
       <a id="dl" class="btn primary" href="#" download>تحميل الفيديو</a>
       <button id="share" class="btn secondary" type="button">مشاركة</button>
@@ -148,17 +148,16 @@
 
   function resolve(link){
     var enc = encodeURIComponent(link);
-    var primary = 'https://www.tikwm.com/api/?url=' + enc + '&hd=1';
+    // Same service, two hosts: if one host is blocked on the network the other may still answer.
     var attempts = [
-      primary,
-      'https://tikwm.com/api/?url=' + enc + '&hd=1',
-      'https://api.allorigins.win/raw?url=' + encodeURIComponent(primary)
+      {url: 'https://www.tikwm.com/api/?url=' + enc + '&hd=1', ms: 10000},
+      {url: 'https://tikwm.com/api/?url=' + enc + '&hd=1', ms: 8000}
     ];
     var i = 0, lastErr = null;
     function next(){
       if(i >= attempts.length) return Promise.reject(lastErr || new Error('fail'));
-      var url = attempts[i++];
-      return getJSON(url, 12000).then(function(j){
+      var a = attempts[i++];
+      return getJSON(a.url, a.ms).then(function(j){
         if(j && j.code === 0 && j.data && j.data.play) return j.data;
         // A real answer from the API (private video, bad link) — no point retrying.
         if(j && j.code !== 0 && j.msg) throw {fatal:true, message:j.msg};
