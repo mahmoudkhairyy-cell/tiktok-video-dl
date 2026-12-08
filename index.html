@@ -12,12 +12,12 @@
 <meta name="application-name" content="نزّله">
 <meta name="color-scheme" content="light">
 <meta name="theme-color" content="#f5f7fb">
-<title>نزّله · تنزيل فيديوهات تيك توك بدون علامة مائية</title>
-<meta name="description" content="نزّله: الصق لينك فيديو تيك توك ونزّله بدون علامة مائية وبجودة HD. أداة مجانية من صنع محمود خيري.">
+<title>نزّله · تنزيل فيديوهات تيك توك ويوتيوب وفيسبوك بدون علامة مائية</title>
+<meta name="description" content="نزّله: الصق لينك فيديو من تيك توك أو يوتيوب أو فيسبوك ونزّله بدون علامة مائية وبجودة HD. أداة مجانية من صنع محمود خيري.">
 <meta name="author" content="محمود خيري">
 <meta property="og:type" content="website">
-<meta property="og:title" content="نزّله · تنزيل فيديوهات تيك توك بدون علامة مائية">
-<meta property="og:description" content="الصق لينك الفيديو ونزّله بدون علامة مائية. نزّله، صنع بواسطة محمود خيري.">
+<meta property="og:title" content="نزّله · تنزيل فيديوهات تيك توك ويوتيوب وفيسبوك بدون علامة مائية">
+<meta property="og:description" content="الصق لينك فيديو من تيك توك أو يوتيوب أو فيسبوك ونزّله بدون علامة مائية. نزّله، صنع بواسطة محمود خيري.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230d1017'/%3E%3Ctext x='32' y='45' font-size='36' font-family='system-ui,sans-serif' font-weight='700' fill='%23ffffff' text-anchor='middle'%3E%D9%85%3C/text%3E%3C/svg%3E">
 <style>
   :root{
@@ -130,6 +130,8 @@
   #msg{min-height:22px; margin:12px 0 0; font-size:14px}
   #msg.err{color:var(--err)}
   #msg.ok{color:var(--ok)}
+  #retry{margin-top:10px; width:100%}
+  [hidden]{display:none!important}
   .spin{display:inline-block; width:14px; height:14px; margin-inline-end:8px;
     border:2px solid rgba(255,255,255,.45); border-top-color:#fff; border-radius:50%;
     vertical-align:-2px; animation:sp .8s linear infinite}
@@ -186,17 +188,17 @@
   </section>
 
   <main class="card">
-    <h2>فيديو تيك توك من غير علامة مائية</h2>
+    <h2>فيديو تيك توك ويوتيوب وفيسبوك، من غير علامة مائية</h2>
     <div class="chips">
-      <span class="chip">بدون علامة مائية</span>
-      <span class="chip">جودة HD</span>
-      <span class="chip">مجاني</span>
+      <span class="chip">تيك توك</span>
+      <span class="chip">يوتيوب</span>
+      <span class="chip">فيسبوك</span>
     </div>
-    <p class="sub">الصق لينك الفيديو، أو الكلام كله اللي بيطلع من زرار المشاركة في تيك توك. هتلاقي الفيديو جاهز تتنزّله أو تبعته لحد.</p>
+    <p class="sub">الصق لينك فيديو من أي واحد فيهم، أو الكلام كله اللي بيطلع من زرار المشاركة. هتلاقي الفيديو جاهز تتنزّله أو تبعته لحد.</p>
 
     <label for="inp">لينك الفيديو</label>
     <textarea id="inp" dir="auto" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false"
-      placeholder="https://www.tiktok.com/...&#10;vm.tiktok.com/XXXXXXX"></textarea>
+      placeholder="https://www.tiktok.com/...&#10;youtu.be/... · facebook.com/..."></textarea>
 
     <div class="row">
       <button id="go" class="primary" type="button">هات الفيديو</button>
@@ -204,6 +206,7 @@
     </div>
 
     <p id="msg" role="status" aria-live="polite"></p>
+    <button id="retry" class="ghost" type="button" hidden>جرّب تاني</button>
 
     <section id="result" hidden aria-label="الفيديو">
       <video id="vid" controls playsinline preload="metadata"></video>
@@ -222,7 +225,7 @@
 
   <footer class="foot">
     <p class="credit">صنع بواسطة <b>محمود خيري</b></p>
-    <p class="privacy">مفيش تسجيل ولا حاجة بتتخزن. الفيديو بيتجاب من تيك توك على طول.</p>
+    <p class="privacy">مفيش تسجيل ولا حاجة بتتخزن. الفيديو بيتجاب من تيك توك أو يوتيوب أو فيسبوك على طول.</p>
   </footer>
 
 </div>
@@ -234,31 +237,62 @@
   var inp = $('#inp'), go = $('#go'), pasteBtn = $('#paste'), msgEl = $('#msg');
   var result = $('#result'), vid = $('#vid'), dl = $('#dl'), shareBtn = $('#share');
   var hd = $('#hd'), direct = $('#direct'), authorEl = $('#author'), durEl = $('#dur');
+  var retryBtn = $('#retry');
 
-  var state = { link:null, play:null, hdplay:null, blob:null, fileName:'tiktok.mp4', title:'' };
-  var busy = false;
+  var state = { platform:'tiktok', link:null, play:null, hdplay:null, blob:null, fileName:'video.mp4', title:'' };
+  var busy = false, tick = null, tickStart = 0;
 
   function msg(text, kind){
     msgEl.textContent = text || '';
     msgEl.className = kind || '';
   }
+  function setRetry(on){ if(retryBtn) retryBtn.hidden = !on; }
+
+  function progressText(sec){
+    if(state.platform === 'youtube'){
+      return sec < 20
+        ? 'بنجهّب الفيديو من يوتيوب… ' + sec + ' ثانية. يوتيوب بياخد لحد ٢٠ ثانية قبل ما يبدأ.'
+        : 'لسه بنجهّز… ' + sec + ' ثانية. يوتيوب بطيء في الأول، سيب الصفحة مفتوحة.';
+    }
+    return 'بنجيب الفيديو… ' + sec + ' ثانية';
+  }
+
   function busyOn(on){
     busy = on;
     go.disabled = on;
     go.innerHTML = on ? '<span class="spin"></span>بنجيب الفيديو…' : 'هات الفيديو';
+    if(on){
+      tickStart = Date.now();
+      if(tick) clearInterval(tick);
+      tick = setInterval(function(){
+        var sec = Math.round((Date.now() - tickStart) / 1000);
+        if(sec >= 4) msg(progressText(sec));
+      }, 1000);
+    } else if(tick){
+      clearInterval(tick);
+      tick = null;
+    }
   }
 
-  // Pull the first TikTok link out of whatever the share sheet produced.
-  function extractLink(text){
+  // Work out which platform the pasted text belongs to, and pull the link out of it.
+  function detect(text){
     if(!text) return null;
     var t = String(text).trim();
     var urls = t.match(/https?:\/\/[^\s<>"'،؛]+/gi) || [];
     var cleaned = urls.map(function(u){ return u.replace(/[)\].,!؟?"'»]+$/,''); });
     for(var i=0;i<cleaned.length;i++){
-      if(/(^https?:\/\/([a-z0-9-]+\.)*(tiktok\.com|douyin\.com)\/)/i.test(cleaned[i])) return cleaned[i];
+      var u = cleaned[i];
+      if(/(^https?:\/\/([a-z0-9-]+\.)*(tiktok\.com|douyin\.com)\/)/i.test(u)) return {platform:'tiktok', url:u};
+      if(/(^https?:\/\/([a-z0-9-]+\.)*(youtube\.com|youtu\.be)\/)/i.test(u)) return {platform:'youtube', url:u};
+      if(/(^https?:\/\/([a-z0-9-]+\.)*(facebook\.com|fb\.watch)\/)/i.test(u)) return {platform:'facebook', url:u};
     }
-    var bare = t.match(/(?:^|\s)((?:vm\.|vt\.|m\.|www\.)?tiktok\.com\/[^\s<>"'،؛]+)/i);
-    if(bare) return 'https://' + bare[1].replace(/[)\].,!؟?"'»]+$/,'');
+    var bare = t.match(/(?:^|\s)((?:vm\.|vt\.|m\.|www\.)?tiktok\.com\/[^\s<>"'،؛]+|(?:www\.|m\.|music\.)?youtube\.com\/[^\s<>"'،؛]+|youtu\.be\/[^\s<>"'،؛]+|(?:www\.|m\.|web\.)?facebook\.com\/[^\s<>"'،؛]+|fb\.watch\/[^\s<>"'،؛]+)/i);
+    if(bare){
+      var b = bare[1].replace(/[)\].,!؟?"'»]+$/,'');
+      var plat = /youtu\.be|youtube\.com/i.test(b) ? 'youtube'
+               : /facebook\.com|fb\.watch/i.test(b) ? 'facebook' : 'tiktok';
+      return {platform:plat, url:'https://' + b};
+    }
     return null;
   }
 
@@ -298,6 +332,49 @@
     return next();
   }
 
+  function postJSON(url, payload, ms){
+    var ctrl = new AbortController();
+    var timer = setTimeout(function(){ ctrl.abort(); }, ms);
+    return fetch(url, {
+      method:'POST',
+      signal: ctrl.signal,
+      headers:{'Content-Type':'application/json','Accept':'application/json'},
+      body: JSON.stringify(payload)
+    }).then(function(r){
+      if(!r.ok) throw new Error('HTTP ' + r.status);
+      return r.json();
+    }).finally(function(){ clearTimeout(timer); });
+  }
+
+  // YouTube and Facebook both go through the extractor; tikwm stays TikTok only.
+  function resolveExtract(link){
+    return postJSON('https://gendownload.com/api/extract', {url: link}, 25000).then(function(j){
+      if(!j || !j.formats || !j.formats.length) throw {fatal:true, message:'empty'};
+      return j;
+    });
+  }
+
+  function pickFormat(formats, cap1080){
+    var vids = (formats || []).filter(function(f){
+      return f && f.url && (f.type === 'video' || /mp4/i.test(String(f.ext || '')));
+    });
+    if(!vids.length) return null;
+    if(cap1080){
+      var order = ['1080p','720p','480p','360p','240p','144p'];
+      for(var i=0;i<order.length;i++){
+        for(var j=0;j<vids.length;j++){
+          if(String(vids[j].label || '').toLowerCase() === order[i]) return vids[j];
+        }
+      }
+    }
+    return vids[0];
+  }
+
+  function safeName(s){
+    var n = String(s || '').replace(/[\\/:*?"<>|\r\n\t]+/g,' ').replace(/\s+/g,' ').trim();
+    return n.slice(0,60) || 'video';
+  }
+
   function fmtDur(s){
     if(!s) return '';
     var m = Math.floor(s/60), r = Math.round(s%60);
@@ -333,15 +410,62 @@
     msg('الفيديو جاهز. نزّله أو ابعته.', 'ok');
   }
 
-  function fail(e){
-    var text;
-    var shortLink = state.link && /vm\.tiktok\.com|\/t\//.test(state.link);
-    if(e && e.fatal){
-      text = shortLink
-        ? 'اللينك القصير ده مش راضي يفتح. افتح الفيديو في تيك توك، دوس مشاركة، وانسخ اللينك الكامل اللي فيه tiktok.com/@.../video/...'
-        : 'تيك توك رفض الفيديو ده. اتأكد إنه فيديو عام ومش محذوف، وإن اللينك صح.';
+  function showExtract(data, platform){
+    var f = pickFormat(data.formats, platform === 'youtube');
+    if(!f) throw {fatal:true, message:'no format'};
+    state.play = f.url;
+    state.hdplay = null;
+    state.blob = null;
+    state.title = data.title || '';
+    state.fileName = safeName(data.title) + '.mp4';
+
+    vid.poster = data.thumbnail || '';
+    vid.src = f.url;
+    direct.href = f.url;
+    dl.href = f.url;
+    if(platform === 'youtube'){
+      // The stream host sends no CORS header, so a blob fetch is impossible.
+      // It answers with Content-Disposition, so a plain click downloads the file.
+      dl.removeAttribute('download');
     } else {
+      dl.setAttribute('download', state.fileName);
+    }
+
+    authorEl.textContent = data.author ? String(data.author) : '';
+    var bits = [];
+    if(data.duration) bits.push(fmtDur(data.duration));
+    if(platform === 'youtube') bits.push('1080p');
+    durEl.textContent = bits.join(' · ');
+
+    hd.hidden = true;
+    result.hidden = false;
+    msg(platform === 'youtube'
+      ? 'الفيديو جاهز. التشغيل ممكن ياخد لحد ٢٠ ثانية، والتحميل بيبدأ على طول.'
+      : 'الفيديو جاهز. نزّله أو ابعته.', 'ok');
+  }
+
+  function fail(e){
+    var p = state.platform;
+    var timedOut = e && (e.name === 'AbortError' || /abort/i.test(String((e && e.message) || e)));
+    var text;
+    setRetry(!!timedOut);
+    if(timedOut){
+      text = 'السيرفر اتأخر ومردش في الوقت المسموح. اضغط «جرّب تاني»، وغالباً بيشتغل من المحاولة التانية.';
+    } else if(e && e.fatal){
+      if(p === 'youtube'){
+        text = 'يوتيوب رفض الفيديو ده. اتأكد إنه فيديو عام مش خاص، وإن اللينك صح.';
+      } else if(p === 'facebook'){
+        text = 'فيسبوك رفض الفيديو ده. لازم يكون فيديو عام من صفحة عامة، مش من بروفايل مقفول.';
+      } else {
+        var shortLink = state.link && /vm\.tiktok\.com|\/t\//.test(state.link);
+        text = shortLink
+          ? 'اللينك القصير ده مش راضي يفتح. افتح الفيديو في تيك توك، دوس مشاركة، وانسخ اللينك الكامل اللي فيه tiktok.com/@.../video/...'
+          : 'تيك توك رفض الفيديو ده. اتأكد إنه فيديو عام ومش محذوف، وإن اللينك صح.';
+      }
+    } else if(p === 'tiktok'){
       text = 'مقدرتش أجيب الفيديو دلوقتي. جرّب تاني كمان شوية، أو افتح اللينك على الكمبيوتر.';
+    } else {
+      text = 'مقدرتش أجيب الفيديو دلوقتي. جرّب تاني كمان شوية.';
     }
     result.hidden = true;
     msg(text, 'err');
@@ -349,18 +473,26 @@
 
   function run(){
     if(busy) return;
-    var link = extractLink(inp.value);
-    if(!link){
+    var found = detect(inp.value);
+    setRetry(false);
+    if(!found){
       result.hidden = true;
-      msg('مفيش لينك تيك توك في الكلام ده. الصق لينك الفيديو.', 'err');
+      msg('مفيش لينك فيديو في الكلام ده. الصق لينك من تيك توك أو يوتيوب أو فيسبوك.', 'err');
       inp.focus();
       return;
     }
-    state.link = link;
+    state.platform = found.platform;
+    state.link = found.url;
     busyOn(true);
-    msg('بنجيب الفيديو…');
-    resolve(link).then(function(data){
-      show(data);
+    msg(found.platform === 'youtube'
+      ? 'بنجهّب الفيديو من يوتيوب… يوتيوب بياخد لحد ٢٠ ثانية قبل ما يبدأ.'
+      : 'بنجيب الفيديو…');
+    var job = found.platform === 'tiktok'
+      ? resolve(found.url).then(function(d){ return {kind:'tiktok', data:d}; })
+      : resolveExtract(found.url).then(function(j){ return {kind:'extract', data:j}; });
+    job.then(function(res){
+      if(res.kind === 'tiktok') show(res.data);
+      else showExtract(res.data, found.platform);
     }).catch(function(e){
       fail(e);
     }).finally(function(){
@@ -380,6 +512,14 @@
   }
 
   dl.addEventListener('click', function(ev){
+    if(state.platform === 'youtube'){
+      // No CORS on the stream host, so no blob. Content-Disposition does the download.
+      msg('بدأنا نجهّز الملف من يوتيوب. أول بايت بياخد لحد ٢٠ ثانية، سيب الصفحة زي ما هي.', 'ok');
+      setTimeout(function(){
+        if(!busy) msg('لو التحميل ما بدأش، اضغط «تحميل الفيديو» تاني.', 'ok');
+      }, 25000);
+      return;
+    }
     // Blob download keeps the filename and works cross-origin; plain link is the fallback.
     ev.preventDefault();
     msg('بنجهّز الملف…');
@@ -397,6 +537,26 @@
   });
 
   shareBtn.addEventListener('click', function(){
+    if(state.platform === 'youtube'){
+      // The file cannot be fetched in the browser, so share the original link.
+      var u = state.link || state.play;
+      if(navigator.share){
+        navigator.share({title: state.title || 'فيديو', url: u})
+          .then(function(){ msg(''); })
+          .catch(function(){});
+        return;
+      }
+      if(navigator.clipboard && navigator.clipboard.writeText){
+        navigator.clipboard.writeText(u).then(function(){
+          msg('نسخت لينك الفيديو الأصلي. ابعته زي ما تحب.', 'ok');
+        }).catch(function(){
+          msg('مقدرتش أشارك. استخدم اللينك المباشر اللي تحت.', 'err');
+        });
+        return;
+      }
+      msg('مقدرتش أشارك. استخدم اللينك المباشر اللي تحت.', 'err');
+      return;
+    }
     var file = null;
     msg('بنجهّز الملف للمشاركة…');
     getBlob().then(function(b){
@@ -425,6 +585,7 @@
   });
 
   go.addEventListener('click', run);
+  if(retryBtn) retryBtn.addEventListener('click', function(){ setRetry(false); run(); });
   inp.addEventListener('keydown', function(e){
     if(e.key === 'Enter' && (e.metaKey || e.ctrlKey)){ e.preventDefault(); run(); }
   });
