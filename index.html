@@ -52,12 +52,12 @@
     padding-bottom:3px;
   }
   .name{
-    margin:0; font-weight:800; line-height:1.05; color:var(--ink);
+    margin:0; font-weight:800; line-height:1.15; color:var(--ink);
     font-size:clamp(38px, 12.5vw, 58px);
     text-wrap:balance;
   }
   .rule{
-    width:58px; height:4px; margin:14px auto 10px; border-radius:99px;
+    width:58px; height:4px; margin:16px auto 12px; border-radius:99px;
     background:linear-gradient(90deg, var(--cyan), var(--pink));
   }
   .tag{margin:0; color:var(--muted); font-size:14px}
@@ -78,9 +78,9 @@
   .sub{margin:0 0 16px; color:var(--muted); font-size:14px}
   label{display:block; font-size:13px; color:var(--muted); margin:0 0 6px}
   textarea{
-    width:100%; min-height:72px; resize:vertical;
+    width:100%; min-height:96px; resize:vertical;
     font-family:inherit; font-size:16px; line-height:1.5;
-    padding:12px; border:1.5px solid var(--line2); border-radius:16px;
+    padding:13px 14px; border:1.5px solid var(--line2); border-radius:16px;
     background:#fbfcfe; color:var(--ink);
     transition:border-color .15s ease, box-shadow .15s ease, background .15s ease;
   }
@@ -159,7 +159,7 @@
 
     <label for="inp">لينك الفيديو</label>
     <textarea id="inp" dir="auto" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false"
-      placeholder="https://www.tiktok.com/@user/video/123...&#10;أو vm.tiktok.com/XXXX"></textarea>
+      placeholder="https://www.tiktok.com/@user/video/1234567890&#10;vm.tiktok.com/XXXXXXX"></textarea>
 
     <div class="row">
       <button id="go" class="primary" type="button">هات الفيديو</button>
