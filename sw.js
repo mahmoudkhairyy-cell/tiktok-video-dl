@@ -1,9 +1,9 @@
-/* Minimal service worker: keeps the app shell available so the installed app opens fast.
-   Video and API requests are never cached or intercepted. */
-var CACHE = 'mkh-tiktok-dl-v1';
+/* Service worker: keeps the app shell available so the installed app opens fast.
+   Pages and the manifest are network-first, so updates land on the next open.
+   The TikTok API and video files are never cached or intercepted. */
+var CACHE = 'mkh-tiktok-dl-v2';
 var SHELL = ['./', './index.html', './manifest.json',
-  './icons/icon-192.png', './icons/icon-512.png',
-  './icons/icon-maskable-192.png', './icons/icon-maskable-512.png'];
+  './icons/icon.svg', './icons/icon-maskable.svg'];
 
 self.addEventListener('install', function(e){
   e.waitUntil(
@@ -24,23 +24,29 @@ self.addEventListener('activate', function(e){
   );
 });
 
+function networkFirst(req){
+  return fetch(req).then(function(res){
+    if(res && res.ok){
+      var copy = res.clone();
+      caches.open(CACHE).then(function(c){ c.put(req, copy); });
+    }
+    return res;
+  }).catch(function(){
+    return caches.match(req).then(function(hit){
+      return hit || caches.match('./index.html');
+    });
+  });
+}
+
 self.addEventListener('fetch', function(e){
   var req = e.request;
   if(req.method !== 'GET') return;
   var url;
   try { url = new URL(req.url); } catch(err){ return; }
-  if(url.origin !== self.location.origin) return; // the TikTok API and video files stay untouched
+  if(url.origin !== self.location.origin) return; // TikTok API + video files stay untouched
 
-  if(req.mode === 'navigate'){
-    e.respondWith(
-      fetch(req).then(function(res){
-        var copy = res.clone();
-        caches.open(CACHE).then(function(c){ c.put('./index.html', copy); });
-        return res;
-      }).catch(function(){
-        return caches.match('./index.html').then(function(hit){ return hit || caches.match('./'); });
-      })
-    );
+  if(req.mode === 'navigate' || /\/manifest\.json$/.test(url.pathname)){
+    e.respondWith(networkFirst(req));
     return;
   }
 
