@@ -1,7 +1,7 @@
 /* Service worker: keeps the app shell available so the installed app opens fast.
    Pages and the manifest are network-first, so updates land on the next open.
-   The TikTok API and video files are never cached or intercepted. */
-var CACHE = 'mkh-tiktok-dl-v2';
+   The video APIs and the video files are never cached or intercepted. */
+var CACHE = 'mkh-tiktok-dl-v3';
 var SHELL = ['./', './index.html', './manifest.json',
   './icons/icon.svg', './icons/icon-maskable.svg'];
 
