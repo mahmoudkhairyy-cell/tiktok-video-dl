@@ -1,16 +1,16 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="محمود خيري">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="نزّله">
   <defs>
-    <linearGradient id="g" x1="0" y1="0" x2="0.35" y2="1">
-      <stop offset="0" stop-color="#25d366"/>
-      <stop offset="0.55" stop-color="#00a884"/>
-      <stop offset="1" stop-color="#01624f"/>
+    <linearGradient id="g" x1="0" y1="0" x2="0.15" y2="1">
+      <stop offset="0" stop-color="#25f4ee"/>
+      <stop offset="0.55" stop-color="#7b61ff"/>
+      <stop offset="1" stop-color="#fe2c55"/>
     </linearGradient>
     <radialGradient id="hl" cx="0.22" cy="0.12" r="0.85">
-      <stop offset="0" stop-color="#ffffff" stop-opacity="0.28"/>
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.3"/>
       <stop offset="0.6" stop-color="#ffffff" stop-opacity="0"/>
     </radialGradient>
   </defs>
   <rect width="512" height="512" fill="url(#g)"/>
   <rect width="512" height="512" fill="url(#hl)"/>
-  <text x="256" y="256" fill="#04231c" font-family="'Noto Kufi Arabic','Noto Naskh Arabic',Tahoma,'Segoe UI',system-ui,sans-serif" font-weight="900" font-size="210" text-anchor="middle" dominant-baseline="central" direction="rtl">م</text>
+  <text x="256" y="256" fill="#0d1017" font-family="'Noto Kufi Arabic','Noto Naskh Arabic',Tahoma,'Segoe UI',system-ui,sans-serif" font-weight="900" font-size="210" text-anchor="middle" dominant-baseline="central" direction="rtl">م</text>
 </svg>
