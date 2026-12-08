@@ -3,254 +3,204 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="color-scheme" content="dark">
-<meta name="theme-color" content="#0b141a">
-<title>نزّله · تنزيل فيديوهات تيك توك بدون علامة مائية</title>
-<meta name="description" content="نزّله: الصق لينك فيديو تيك توك ونزّله بدون علامة مائية وبجودة HD. أداة مجانية من صنع محمود خيري.">
-<meta name="author" content="محمود خيري">
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="icons/icon.svg">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="نزّله">
 <meta name="application-name" content="نزّله">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#f5f7fb">
+<title>نزّله · تنزيل فيديوهات تيك توك بدون علامة مائية</title>
+<meta name="description" content="نزّله: الصق لينك فيديو تيك توك ونزّله بدون علامة مائية وبجودة HD. أداة مجانية من صنع محمود خيري.">
+<meta name="author" content="محمود خيري">
 <meta property="og:type" content="website">
 <meta property="og:title" content="نزّله · تنزيل فيديوهات تيك توك بدون علامة مائية">
 <meta property="og:description" content="الصق لينك الفيديو ونزّله بدون علامة مائية. نزّله، صنع بواسطة محمود خيري.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23111b21'/%3E%3Ctext x='32' y='45' font-size='36' font-family='system-ui,sans-serif' font-weight='700' fill='%2300a884' text-anchor='middle'%3E%D9%85%3C/text%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230d1017'/%3E%3Ctext x='32' y='45' font-size='36' font-family='system-ui,sans-serif' font-weight='700' fill='%23ffffff' text-anchor='middle'%3E%D9%85%3C/text%3E%3C/svg%3E">
 <style>
   :root{
-    --bg:#0b141a;          /* chat wallpaper */
-    --panel:#111b21;       /* app panel */
-    --panel2:#202c33;      /* header / incoming bubble */
-    --field:#2a3942;       /* input field */
-    --green:#00a884;       /* WhatsApp accent */
-    --green-deep:#005c4b;  /* outgoing bubble */
-    --green-bright:#25d366;
-    --ink:#e9edef; --ink2:#d1d7db; --muted:#8696a0;
-    --line:#0d1418; --line2:#2a3942;
-    --ok:#25d366; --err:#f15c6d;
+    --bg:#f5f7fb; --card:#fff;
+    --ink:#0d1017; --ink2:#39404e; --muted:#6c7484;
+    --line:#e7eaf0; --line2:#d7dce6;
+    --ok:#0a7c4a; --err:#b42318;
+    --cyan:#25f4ee; --pink:#fe2c55;
+    --radius:24px;
   }
   *{box-sizing:border-box}
   html,body{margin:0;padding:0}
   body{
     min-height:100vh;
-    background-color:var(--bg);
-    background-image:
-      radial-gradient(rgba(134,150,160,.07) 1px, transparent 1px),
-      radial-gradient(rgba(0,168,132,.06) 1px, transparent 1px);
-    background-size:24px 24px, 24px 24px;
-    background-position:0 0, 12px 12px;
+    background:
+      radial-gradient(85% 46% at 12% -6%, rgba(37,244,238,.20), transparent 62%),
+      radial-gradient(80% 44% at 92% -4%, rgba(254,44,85,.16), transparent 60%),
+      linear-gradient(180deg,#fbfcfe 0%, var(--bg) 46%, #f2f4fa 100%);
     color:var(--ink);
     font-family:system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif;
     font-size:16px; line-height:1.55;
+    padding:26px 14px 44px;
     display:flex; justify-content:center;
     -webkit-font-smoothing:antialiased;
   }
-  .app{
-    width:100%; max-width:520px; min-height:100vh;
-    display:flex; flex-direction:column;
-    background:transparent;
-  }
+  .wrap{width:100%; max-width:520px; display:flex; flex-direction:column; gap:16px}
 
-  /* ---------- app bar (the chat header) ---------- */
-  .appbar{
-    position:sticky; top:0; z-index:20;
-    display:flex; align-items:center; gap:11px;
-    padding:calc(9px + env(safe-area-inset-top)) 12px 9px;
-    background:var(--panel2);
-    border-bottom:1px solid var(--line);
-    box-shadow:0 2px 12px rgba(0,0,0,.45);
+  /* ---------- hero: the name ---------- */
+  .hero{text-align:center; padding:6px 0 2px}
+  .mark-ring{
+    width:72px; height:72px; margin:0 auto 14px; padding:3px; border-radius:50%;
+    background:conic-gradient(from 210deg, var(--cyan), #7b61ff, var(--pink), var(--cyan));
+    box-shadow:0 14px 28px -16px rgba(254,44,85,.65);
   }
-  .avatar{
-    flex:0 0 auto; width:46px; height:46px; border-radius:50%;
-    background:linear-gradient(160deg,var(--green-bright),var(--green) 55%,#01624f);
+  .mark{
+    width:100%; height:100%; border-radius:50%; background:#fff;
     display:grid; place-items:center;
-    font-size:23px; font-weight:800; color:#04231c; line-height:1;
-    padding-bottom:2px;
-    box-shadow:0 0 0 2px rgba(0,168,132,.18);
+    font-size:27px; font-weight:800; color:var(--ink); line-height:1;
+    padding-bottom:3px;
   }
-  .who{min-width:0; flex:1 1 auto}
   .name{
-    margin:0; font-weight:800; line-height:1.12; color:var(--ink);
-    font-size:clamp(27px, 8.6vw, 36px);
-    letter-spacing:-.5px;
+    margin:0; font-weight:800; line-height:1.15; color:var(--ink);
+    font-size:clamp(38px, 12.5vw, 58px);
+    text-wrap:balance;
   }
-  .byline{margin:3px 0 0; font-size:15px; font-weight:600; color:var(--ink2); line-height:1.3}
-  .byline b{color:var(--green-bright); font-weight:800}
-  .status{margin:3px 0 0; font-size:12px; color:var(--muted); white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
-  .bar-icons{flex:0 0 auto; display:flex; align-items:center; gap:14px; color:#aebac1}
-  .bar-icons svg{display:block}
+  .rule{
+    width:58px; height:4px; margin:16px auto 12px; border-radius:99px;
+    background:linear-gradient(90deg, var(--cyan), var(--pink));
+  }
+  .tag{margin:0; color:var(--muted); font-size:14px}
+  .byline{margin:10px 0 0; font-size:20px; font-weight:700; color:var(--ink2); letter-spacing:-.2px}
 
-  /* ---------- chat body ---------- */
-  main.chat{
-    flex:1 1 auto; display:flex; flex-direction:column; gap:12px;
-    padding:14px 12px 18px;
+  /* ---------- install card (light) ---------- */
+  .install{
+    display:none; background:var(--card); border:1px solid var(--line);
+    border-radius:20px; padding:16px 16px 15px;
+    box-shadow:0 1px 2px rgba(16,24,40,.04), 0 18px 40px -26px rgba(16,24,40,.45);
   }
-  .day-chip{
-    align-self:center; margin:0; font-size:12.5px; font-weight:700; color:var(--ink2);
-    background:#182229; border:1px solid #1f2c34; border-radius:999px;
-    padding:5px 14px; box-shadow:0 1px 2px rgba(0,0,0,.4);
-    text-align:center;
-  }
-  .bubble{
-    position:relative; max-width:100%;
-    background:var(--panel2); color:var(--ink);
-    border-radius:12px; border-top-right-radius:4px;
-    padding:11px 13px 10px;
-    box-shadow:0 1px 1px rgba(0,0,0,.35);
-  }
-  .bubble p{margin:0}
-  .bubble .ticks{
-    display:block; text-align:left; font-size:11px; color:#53bdeb;
-    letter-spacing:1px; margin-top:4px; line-height:1;
-  }
-  .chips{display:flex; flex-wrap:wrap; gap:6px; margin:9px 0 0}
-  .chip{
-    font-size:11.5px; font-weight:600; color:#a7c4bc;
-    padding:3px 9px; border-radius:999px;
-    background:rgba(0,168,132,.13); border:1px solid rgba(0,168,132,.28);
-  }
-  .sub{margin:8px 0 0; color:var(--ink2); font-size:14px}
-
-  /* ---------- install prompt (outgoing bubble) ---------- */
-  .install{display:none; background:var(--green-deep); border-radius:12px; border-top-right-radius:4px;
-    padding:11px 13px 12px; box-shadow:0 1px 1px rgba(0,0,0,.35)}
   .install.show{display:block; animation:rise .45s ease both}
   .install .ih{display:flex; align-items:center; gap:8px}
-  .install .ih svg{flex:0 0 auto; color:#9ff0d8}
-  .install h3{margin:0; font-size:14.5px; font-weight:800; color:#fff; line-height:1.35}
-  .install p{margin:5px 0 0; font-size:12.5px; color:#bfe6da; line-height:1.6}
-  .install .btns{display:flex; gap:8px; margin-top:10px}
-  .install .btns button{font-size:14px; padding:9px 15px; border-radius:11px; box-shadow:none}
-  .install .btns .primary{background:#00a884; color:#04231c; flex:0 0 auto}
-  .install .btns .ghost{background:rgba(11,20,26,.35); color:#eafaf4; border-color:rgba(233,237,239,.2)}
+  .install .ih svg{flex:0 0 auto; color:var(--ok)}
+  .install h3{margin:0; font-size:16px; font-weight:800; color:var(--ink); line-height:1.35}
+  .install p{margin:6px 0 0; font-size:13.5px; color:var(--muted); line-height:1.65}
+  .install .btns{display:flex; gap:8px; margin-top:12px}
+  .install .btns button{font-size:15px; padding:11px 16px; border-radius:12px; flex:0 0 auto; box-shadow:none}
+  .install .btns .primary{background:linear-gradient(180deg,#1d2432,#0b0e14); color:#fff; flex:0 0 auto}
+  .install .btns .ghost{background:#fff; color:var(--ink); border-color:var(--line2)}
 
-  /* the composer bubble */
-  .composer{background:var(--panel); border:1px solid #1f2c34}
-  label{display:block; font-size:12.5px; color:var(--muted); margin:0 0 6px}
+  /* ---------- card ---------- */
+  .card{
+    background:var(--card); border:1px solid var(--line); border-radius:var(--radius);
+    padding:18px 16px 16px;
+    box-shadow:0 1px 2px rgba(16,24,40,.04), 0 18px 40px -26px rgba(16,24,40,.45);
+  }
+  h2{margin:0 0 10px; font-size:19px; font-weight:700; line-height:1.35}
+  .chips{display:flex; flex-wrap:wrap; gap:6px; margin:0 0 12px}
+  .chip{
+    font-size:12px; font-weight:600; color:var(--ink2);
+    padding:5px 10px; border-radius:999px;
+    background:#f3f6fb; border:1px solid var(--line);
+  }
+  .sub{margin:0 0 16px; color:var(--muted); font-size:14px}
+  label{display:block; font-size:13px; color:var(--muted); margin:0 0 6px}
   textarea{
-    width:100%; min-height:92px; resize:vertical;
+    width:100%; min-height:96px; resize:vertical;
     font-family:inherit; font-size:16px; line-height:1.5;
-    padding:12px 13px; border:1px solid transparent; border-radius:14px;
-    background:var(--field); color:var(--ink);
-    transition:border-color .15s ease, box-shadow .15s ease;
+    padding:13px 14px; border:1.5px solid var(--line2); border-radius:16px;
+    background:#fbfcfe; color:var(--ink);
+    transition:border-color .15s ease, box-shadow .15s ease, background .15s ease;
   }
-  textarea::placeholder{color:#7d8f99}
   textarea:focus{
-    outline:none; border-color:var(--green);
-    box-shadow:0 0 0 3px rgba(0,168,132,.22);
+    outline:none; background:#fff; border-color:var(--ink);
+    box-shadow:0 0 0 4px rgba(37,244,238,.32);
   }
-  .row{display:flex; gap:9px; margin-top:10px}
+  .row{display:flex; gap:10px; margin-top:10px}
   button, .btn{
     font-family:inherit; font-size:16px; font-weight:700;
-    border-radius:14px; padding:13px 16px; border:1px solid transparent;
+    border-radius:14px; padding:14px 16px; border:1px solid transparent;
     cursor:pointer; text-align:center; text-decoration:none; display:block;
     -webkit-tap-highlight-color:transparent;
-    transition:transform .12s ease, opacity .12s ease, filter .12s ease;
+    transition:transform .12s ease, opacity .12s ease;
   }
   button:active, .btn:active{transform:translateY(1px)}
   .primary{
-    background:var(--green); color:#04231c; flex:1;
-    box-shadow:0 8px 18px -10px rgba(0,168,132,.9);
+    background:linear-gradient(180deg,#1d2432,#0b0e14); color:#fff; flex:1;
+    box-shadow:0 10px 20px -12px rgba(13,16,23,.9);
   }
-  .ghost{background:var(--field); color:var(--ink); flex:0 0 auto; font-weight:600}
-  button[disabled]{opacity:.55; cursor:default; transform:none}
-  #msg{min-height:20px; margin:0; font-size:13.5px; color:var(--muted); padding:0 4px}
+  .ghost{background:#fff; color:var(--ink); border-color:var(--line2); flex:0 0 auto; font-weight:600}
+  button[disabled]{opacity:.6; cursor:default; transform:none}
+  #msg{min-height:22px; margin:12px 0 0; font-size:14px}
   #msg.err{color:var(--err)}
   #msg.ok{color:var(--ok)}
   .spin{display:inline-block; width:14px; height:14px; margin-inline-end:8px;
-    border:2px solid rgba(4,35,28,.3); border-top-color:#04231c; border-radius:50%;
+    border:2px solid rgba(255,255,255,.45); border-top-color:#fff; border-radius:50%;
     vertical-align:-2px; animation:sp .8s linear infinite}
   @keyframes sp{to{transform:rotate(360deg)}}
-
-  /* result bubble */
-  #result{background:var(--green-deep); border-top-right-radius:12px; border-top-left-radius:12px;
-    padding:10px 10px 12px}
-  #result[hidden]{display:none}
-  video{width:100%; max-height:62vh; border-radius:10px; background:#000; display:block}
-  .meta{display:flex; gap:8px; align-items:baseline; margin:9px 3px 10px; font-size:12.5px; color:#bfe6da}
-  .meta b{color:#fff; font-weight:700; font-size:14px}
-  .actions{display:grid; gap:9px}
-  .secondary{background:rgba(11,20,26,.35); color:#eafaf4; border-color:rgba(233,237,239,.22)}
-  .link{background:none; border:0; color:#d9f2ea; text-decoration:underline;
-    font-size:13.5px; padding:4px 0; font-weight:500; text-align:right; width:auto}
-  details{margin:10px 2px 0; font-size:12.5px; color:#bfe6da}
-  details a{color:#fff}
+  #result{margin-top:16px; padding-top:16px; border-top:1px solid var(--line)}
+  video{width:100%; max-height:62vh; border-radius:16px; background:#000; display:block}
+  .meta{display:flex; gap:8px; align-items:baseline; margin:10px 0 12px; font-size:13px; color:var(--muted)}
+  .meta b{color:var(--ink); font-weight:700; font-size:14px}
+  .actions{display:grid; gap:10px}
+  .secondary{background:#fff; color:var(--ink); border-color:var(--line2)}
+  .link{background:none; border:0; color:var(--ink); text-decoration:underline;
+    font-size:14px; padding:6px 0; font-weight:500; text-align:right; width:auto}
+  details{margin-top:12px; font-size:13px; color:var(--muted)}
+  details a{color:var(--ink)}
   summary{cursor:pointer}
-  #result .btn.primary{background:#00a884; color:#04231c}
 
   /* ---------- credit ---------- */
-  .foot{text-align:center; padding:2px 14px calc(22px + env(safe-area-inset-bottom))}
-  .credit{margin:0 0 5px; font-size:15px; font-weight:600; color:var(--ink2)}
-  .credit b{color:var(--green-bright); font-weight:800}
-  .privacy{margin:0; font-size:12px; color:#6b7b85; line-height:1.6}
+  .foot{text-align:center; padding:0 6px}
+  .credit{margin:0 0 6px; font-size:15px; font-weight:600; color:var(--ink2)}
+  .credit b{color:var(--ink); font-weight:800}
+  .privacy{margin:0; font-size:12px; color:var(--muted); line-height:1.6}
 
-  @keyframes rise{from{opacity:0; transform:translateY(8px)} to{opacity:1; transform:none}}
-  .appbar{animation:rise .4s ease both}
-  .day-chip{animation:rise .45s .05s ease both}
-  .bubble{animation:rise .5s .08s ease both}
-  .foot{animation:rise .5s .14s ease both}
+  @keyframes rise{from{opacity:0; transform:translateY(10px)} to{opacity:1; transform:none}}
+  .hero{animation:rise .5s ease both}
+  .card{animation:rise .55s .06s ease both}
+  .foot{animation:rise .55s .12s ease both}
   @media (prefers-reduced-motion:reduce){
-    .appbar,.day-chip,.bubble,.foot,.install.show{animation:none}
+    .hero,.card,.foot{animation:none}
     button,.btn,textarea{transition:none}
-  }
-  @media (max-width:359px){
-    .bar-icons{display:none}
   }
 </style>
 </head>
 <body>
-<div class="app">
+<div class="wrap">
 
-  <header class="appbar">
-    <div class="avatar" aria-hidden="true">م</div>
-    <div class="who">
-      <h1 class="name">نزّله</h1>
-      <p class="byline">صنع بواسطة <b>محمود خيري</b></p>
-      <p class="status">تنزيل فيديوهات تيك توك بدون علامة مائية</p>
-    </div>
-    <div class="bar-icons" aria-hidden="true">
-      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2.4" y="6.6" width="12.2" height="10.8" rx="3.2"/><path d="M14.6 11.2l5.2-3.2v8l-5.2-3.2z"/></svg>
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="5" r="1.9"/><circle cx="12" cy="12" r="1.9"/><circle cx="12" cy="19" r="1.9"/></svg>
-    </div>
+  <header class="hero">
+    <div class="mark-ring" aria-hidden="true"><div class="mark">م</div></div>
+    <h1 class="name">نزّله</h1>
+    <p class="byline">محمود خيري</p>
+    <div class="rule" aria-hidden="true"></div>
+    <p class="tag">أدوات مجانية للموبايل، بدون تسجيل</p>
   </header>
 
-  <main class="chat">
-    <h2 class="day-chip">فيديو تيك توك من غير علامة مائية</h2>
-
-    <section id="install" class="install" aria-live="polite">
-      <div class="ih">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v11"/><path d="M8 10.5l4 4 4-4"/><path d="M4.5 16.5v2.2c0 .9.7 1.6 1.6 1.6h11.8c.9 0 1.6-.7 1.6-1.6v-2.2"/></svg>
-        <h3 id="install-title">ثبّت نزّله على شاشتك</h3>
-      </div>
-      <p id="install-text">تفتحها في أي وقت بضغطة واحدة، وبتشتغل زي التطبيقات بالظبط.</p>
-      <div class="btns">
-        <button id="install-go" class="primary" type="button">ثبّت</button>
-        <button id="install-later" class="ghost" type="button">مش دلوقتي</button>
-      </div>
-    </section>
-
-    <div class="bubble">
-      <p class="sub">الصق لينك الفيديو، أو الكلام كله اللي بيطلع من زرار المشاركة في تيك توك. هتلاقي الفيديو جاهز تتنزّله أو تبعته لحد.</p>
-      <div class="chips">
-        <span class="chip">بدون علامة مائية</span>
-        <span class="chip">جودة HD</span>
-        <span class="chip">مجاني</span>
-      </div>
-      <span class="ticks" aria-hidden="true">✓✓</span>
+  <section id="install" class="install" aria-live="polite">
+    <div class="ih">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v11"/><path d="M8 10.5l4 4 4-4"/><path d="M4.5 16.5v2.2c0 .9.7 1.6 1.6 1.6h11.8c.9 0 1.6-.7 1.6-1.6v-2.2"/></svg>
+      <h3 id="install-title">ثبّت نزّله على شاشتك</h3>
     </div>
+    <p id="install-text">تفتحها في أي وقت بضغطة واحدة، وبتشتغل زي التطبيقات بالظبط.</p>
+    <div class="btns">
+      <button id="install-go" class="primary" type="button">ثبّت</button>
+      <button id="install-later" class="ghost" type="button">مش دلوقتي</button>
+    </div>
+  </section>
 
-    <div class="bubble composer">
-      <label for="inp">لينك الفيديو</label>
-      <textarea id="inp" dir="auto" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false"
-        placeholder="https://www.tiktok.com/...&#10;vm.tiktok.com/XXXXXXX"></textarea>
+  <main class="card">
+    <h2>فيديو تيك توك من غير علامة مائية</h2>
+    <div class="chips">
+      <span class="chip">بدون علامة مائية</span>
+      <span class="chip">جودة HD</span>
+      <span class="chip">مجاني</span>
+    </div>
+    <p class="sub">الصق لينك الفيديو، أو الكلام كله اللي بيطلع من زرار المشاركة في تيك توك. هتلاقي الفيديو جاهز تتنزّله أو تبعته لحد.</p>
 
-      <div class="row">
-        <button id="go" class="primary" type="button">هات الفيديو</button>
-        <button id="paste" class="ghost" type="button">الصق</button>
-      </div>
+    <label for="inp">لينك الفيديو</label>
+    <textarea id="inp" dir="auto" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false"
+      placeholder="https://www.tiktok.com/...&#10;vm.tiktok.com/XXXXXXX"></textarea>
+
+    <div class="row">
+      <button id="go" class="primary" type="button">هات الفيديو</button>
+      <button id="paste" class="ghost" type="button">الصق</button>
     </div>
 
     <p id="msg" role="status" aria-live="polite"></p>
@@ -271,6 +221,7 @@
   </main>
 
   <footer class="foot">
+    <p class="credit">صنع بواسطة <b>محمود خيري</b></p>
     <p class="privacy">مفيش تسجيل ولا حاجة بتتخزن. الفيديو بيتجاب من تيك توك على طول.</p>
   </footer>
 
@@ -494,7 +445,6 @@
   });
 })();
 </script>
-
 <script>
 /* ---------- installable app: manifest + service worker + install prompt ---------- */
 (function(){
@@ -543,7 +493,7 @@
   window.addEventListener('beforeinstallprompt', function(e){
     e.preventDefault();
     deferred = e;
-    titleEl.textContent = 'ثبّت نزّله على شاشتك';
+    titleEl.textContent = 'ثبّت الأداة على شاشتك';
     textEl.textContent = 'تفتحها في أي وقت بضغطة واحدة، وبتشتغل زي التطبيقات بالظبط.';
     goBtn.textContent = 'ثبّت';
     laterBtn.textContent = 'مش دلوقتي';
