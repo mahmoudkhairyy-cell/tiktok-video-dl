@@ -5,19 +5,19 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#0b141a">
-<title>محمود خيري · تنزيل فيديو تيك توك من غير علامة مائية</title>
-<meta name="description" content="الصق لينك فيديو تيك توك ونزّله من غير العلامة المائية ومن غير اسم الحساب. أداة مجانية من صنع محمود خيري.">
+<title>نزّلها · تنزيل فيديوهات تيك توك بدون علامة مائية</title>
+<meta name="description" content="نزّلها: الصق لينك فيديو تيك توك ونزّله بدون علامة مائية وبجودة HD. أداة مجانية من صنع محمود خيري.">
 <meta name="author" content="محمود خيري">
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="icons/icon.svg">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="تنزيل تيك توك">
-<meta name="application-name" content="تنزيل تيك توك">
+<meta name="apple-mobile-web-app-title" content="نزّلها">
+<meta name="application-name" content="نزّلها">
 <meta property="og:type" content="website">
-<meta property="og:title" content="محمود خيري · تنزيل فيديو تيك توك من غير علامة مائية">
-<meta property="og:description" content="الصق لينك الفيديو ونزّله من غير علامة مائية. صنع بواسطة محمود خيري.">
+<meta property="og:title" content="نزّلها · تنزيل فيديوهات تيك توك بدون علامة مائية">
+<meta property="og:description" content="الصق لينك الفيديو ونزّله بدون علامة مائية. نزّلها، صنع بواسطة محمود خيري.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23111b21'/%3E%3Ctext x='32' y='45' font-size='36' font-family='system-ui,sans-serif' font-weight='700' fill='%2300a884' text-anchor='middle'%3E%D9%85%3C/text%3E%3C/svg%3E">
 <style>
   :root{
@@ -77,7 +77,9 @@
     font-size:clamp(27px, 8.6vw, 36px);
     letter-spacing:-.5px;
   }
-  .status{margin:2px 0 0; font-size:12.5px; color:var(--muted); white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+  .byline{margin:3px 0 0; font-size:15px; font-weight:600; color:var(--ink2); line-height:1.3}
+  .byline b{color:var(--green-bright); font-weight:800}
+  .status{margin:3px 0 0; font-size:12px; color:var(--muted); white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
   .bar-icons{flex:0 0 auto; display:flex; align-items:center; gap:14px; color:#aebac1}
   .bar-icons svg{display:block}
 
@@ -205,8 +207,9 @@
   <header class="appbar">
     <div class="avatar" aria-hidden="true">م</div>
     <div class="who">
-      <h1 class="name">محمود خيري</h1>
-      <p class="status">أدوات مجانية للموبايل · بدون تسجيل</p>
+      <h1 class="name">نزّلها</h1>
+      <p class="byline">صنع بواسطة <b>محمود خيري</b></p>
+      <p class="status">تنزيل فيديوهات تيك توك بدون علامة مائية</p>
     </div>
     <div class="bar-icons" aria-hidden="true">
       <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2.4" y="6.6" width="12.2" height="10.8" rx="3.2"/><path d="M14.6 11.2l5.2-3.2v8l-5.2-3.2z"/></svg>
@@ -220,7 +223,7 @@
     <section id="install" class="install" aria-live="polite">
       <div class="ih">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v11"/><path d="M8 10.5l4 4 4-4"/><path d="M4.5 16.5v2.2c0 .9.7 1.6 1.6 1.6h11.8c.9 0 1.6-.7 1.6-1.6v-2.2"/></svg>
-        <h3 id="install-title">ثبّت الأداة على شاشتك</h3>
+        <h3 id="install-title">ثبّت نزّلها على شاشتك</h3>
       </div>
       <p id="install-text">تفتحها في أي وقت بضغطة واحدة، وبتشتغل زي التطبيقات بالظبط.</p>
       <div class="btns">
@@ -268,7 +271,6 @@
   </main>
 
   <footer class="foot">
-    <p class="credit">صنع بواسطة <b>محمود خيري</b></p>
     <p class="privacy">مفيش تسجيل ولا حاجة بتتخزن. الفيديو بيتجاب من تيك توك على طول.</p>
   </footer>
 
@@ -541,7 +543,7 @@
   window.addEventListener('beforeinstallprompt', function(e){
     e.preventDefault();
     deferred = e;
-    titleEl.textContent = 'ثبّت الأداة على شاشتك';
+    titleEl.textContent = 'ثبّت نزّلها على شاشتك';
     textEl.textContent = 'تفتحها في أي وقت بضغطة واحدة، وبتشتغل زي التطبيقات بالظبط.';
     goBtn.textContent = 'ثبّت';
     laterBtn.textContent = 'مش دلوقتي';
