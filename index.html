@@ -391,6 +391,8 @@
 
     vid.src = data.play;
     vid.poster = data.cover || '';
+    vid.hidden = false;
+    vid.onerror = null;
     direct.href = data.play;
     dl.href = data.play;
     dl.setAttribute('download', state.fileName);
@@ -420,6 +422,8 @@
     state.fileName = safeName(data.title) + '.mp4';
 
     vid.poster = data.thumbnail || '';
+    vid.hidden = false;
+    vid.onerror = function(){ vid.hidden = true; };
     vid.src = f.url;
     direct.href = f.url;
     dl.href = f.url;
@@ -512,9 +516,10 @@
   }
 
   dl.addEventListener('click', function(ev){
-    if(state.platform === 'youtube'){
-      // No CORS on the stream host, so no blob. Content-Disposition does the download.
-      msg('بدأنا نجهّز الملف من يوتيوب. أول بايت بياخد لحد ٢٠ ثانية، سيب الصفحة زي ما هي.', 'ok');
+    if(state.platform !== 'tiktok'){
+      // The stream hosts send no CORS header (and Facebook's link redirects), so no blob.
+      // Both answer with Content-Disposition, so a plain click downloads the file.
+      msg('بدأنا نجهّز الملف. أول بايت ممكن ياخد لحد ٢٠ ثانية، سيب الصفحة زي ما هي.', 'ok');
       setTimeout(function(){
         if(!busy) msg('لو التحميل ما بدأش، اضغط «تحميل الفيديو» تاني.', 'ok');
       }, 25000);
@@ -537,7 +542,7 @@
   });
 
   shareBtn.addEventListener('click', function(){
-    if(state.platform === 'youtube'){
+    if(state.platform !== 'tiktok'){
       // The file cannot be fetched in the browser, so share the original link.
       var u = state.link || state.play;
       if(navigator.share){
