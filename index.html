@@ -239,7 +239,7 @@
   var hd = $('#hd'), direct = $('#direct'), authorEl = $('#author'), durEl = $('#dur');
   var retryBtn = $('#retry');
 
-  var state = { platform:'tiktok', link:null, play:null, hdplay:null, blob:null, fileName:'video.mp4', title:'' };
+  var state = { platform:'tiktok', link:null, play:null, hdplay:null, blob:null, blobOk:false, fileName:'video.mp4', title:'' };
   var busy = false, tick = null, tickStart = 0;
 
   function msg(text, kind){
@@ -311,8 +311,8 @@
     var enc = encodeURIComponent(link);
     // Same service, two hosts: if one host is blocked on the network the other may still answer.
     var attempts = [
-      {url: 'https://www.tikwm.com/api/?url=' + enc + '&hd=1', ms: 10000},
-      {url: 'https://tikwm.com/api/?url=' + enc + '&hd=1', ms: 8000}
+      {url: 'https://www.tikwm.com/api/?url=' + enc + '&hd=1', ms: 14000},
+      {url: 'https://tikwm.com/api/?url=' + enc + '&hd=1', ms: 9000}
     ];
     var i = 0, lastErr = null;
     function next(){
@@ -347,10 +347,17 @@
   }
 
   // YouTube and Facebook both go through the extractor; tikwm stays TikTok only.
-  function resolveExtract(link){
+  function resolveExtract(link, retryLeft){
+    if(retryLeft === undefined) retryLeft = 1;
     return postJSON('https://gendownload.com/api/extract', {url: link}, 25000).then(function(j){
       if(!j || !j.formats || !j.formats.length) throw {fatal:true, message:'empty'};
       return j;
+    }).catch(function(e){
+      // A mobile network drops the first request often; one silent retry is the
+      // difference between "شغال" and an error the user cannot do anything with.
+      if(e && e.fatal) throw e;
+      if(retryLeft > 0) return resolveExtract(link, retryLeft - 1);
+      throw e;
     });
   }
 
@@ -382,6 +389,7 @@
   }
 
   function show(data){
+    state.blobOk = true;
     state.play = data.play;
     state.hdplay = data.hdplay || null;
     state.blob = null;
@@ -413,6 +421,7 @@
   }
 
   function showExtract(data, platform){
+    state.blobOk = false;
     var f = pickFormat(data.formats, platform === 'youtube');
     if(!f) throw {fatal:true, message:'no format'};
     state.play = f.url;
@@ -492,11 +501,20 @@
       ? 'بنجهّب الفيديو من يوتيوب… يوتيوب بياخد لحد ٢٠ ثانية قبل ما يبدأ.'
       : 'بنجيب الفيديو…');
     var job = found.platform === 'tiktok'
-      ? resolve(found.url).then(function(d){ return {kind:'tiktok', data:d}; })
+      ? resolve(found.url).then(
+          function(d){ return {kind:'tiktok', data:d}; },
+          function(e){
+            if(e && e.fatal) throw e;
+            // The TikTok service can be slow or blocked on some networks. The
+            // extractor understands TikTok links too, so try it before giving up.
+            return resolveExtract(found.url, 0).then(function(j){
+              return {kind:'extract', data:j, platform:'tiktok'};
+            });
+          })
       : resolveExtract(found.url).then(function(j){ return {kind:'extract', data:j}; });
     job.then(function(res){
       if(res.kind === 'tiktok') show(res.data);
-      else showExtract(res.data, found.platform);
+      else showExtract(res.data, res.platform || found.platform);
     }).catch(function(e){
       fail(e);
     }).finally(function(){
@@ -516,7 +534,7 @@
   }
 
   dl.addEventListener('click', function(ev){
-    if(state.platform !== 'tiktok'){
+    if(!state.blobOk){
       // The stream hosts send no CORS header (and Facebook's link redirects), so no blob.
       // Both answer with Content-Disposition, so a plain click downloads the file.
       msg('بدأنا نجهّز الملف. أول بايت ممكن ياخد لحد ٢٠ ثانية، سيب الصفحة زي ما هي.', 'ok');
@@ -542,7 +560,7 @@
   });
 
   shareBtn.addEventListener('click', function(){
-    if(state.platform !== 'tiktok'){
+    if(!state.blobOk){
       // The file cannot be fetched in the browser, so share the original link.
       var u = state.link || state.play;
       if(navigator.share){
