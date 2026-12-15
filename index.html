@@ -99,6 +99,8 @@
     padding:5px 10px; border-radius:999px;
     background:#f3f6fb; border:1px solid var(--line);
   }
+  .platform-status{display:flex; flex-direction:column; align-items:center; gap:4px}
+  .fb-note{max-width:140px; color:var(--muted); font-size:11px; line-height:1.35; text-align:center}
   .sub{margin:0 0 16px; color:var(--muted); font-size:14px}
   label{display:block; font-size:13px; color:var(--muted); margin:0 0 6px}
   textarea{
@@ -192,7 +194,10 @@
     <div class="chips">
       <span class="chip">تيك توك</span>
       <span class="chip">يوتيوب</span>
+      <span class="platform-status">
       <span class="chip">فيسبوك</span>
+        <small class="fb-note">تحميل فيسبوك مش شغال دلوقتي، وتيك توك شغال.</small>
+      </span>
     </div>
     <p class="sub">الصق لينك فيديو من أي واحد فيهم، أو الكلام كله اللي بيطلع من زرار المشاركة. هتلاقي الفيديو جاهز تتنزّله أو تبعته لحد.</p>
 
